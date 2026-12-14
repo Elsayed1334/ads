@@ -1,11 +1,12 @@
 {
+  "_comment": "السويتش الوحيد لكل إعلانات مواقع elsayed1334. enabled=false معناها مفيش إعلانات في أي موقع، والصفحات زي ما هي بالحرف.",
   "enabled": true,
-  "mode": "live",
+  "mode": "test",
   "publisher": "ca-pub-1662736662743964",
-  "slot": "0000000000",
+  "slot": "",
   "slotsByHost": {},
   "auto": true,
-  "testLabel": "مكان إعلان — معاينة",
+  "testLabel": "مكان إعلان — معاينة (الإعلانات مقفولة دلوقتي)",
   "blockedPaths": [
     "cart",
     "checkout",
@@ -13,6 +14,7 @@
     "pay",
     "wallet",
     "account",
+    "accounts",
     "profile",
     "login",
     "signin",
