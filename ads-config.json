@@ -1,7 +1,7 @@
 {
   "_comment": "السويتش الوحيد لكل إعلانات مواقع elsayed1334. enabled=false معناها مفيش إعلانات في أي موقع، والصفحات زي ما هي بالحرف.",
-  "enabled": true,
-  "mode": "test",
+  "enabled": false,
+  "mode": "live",
   "publisher": "ca-pub-1662736662743964",
   "slot": "",
   "slotsByHost": {},
