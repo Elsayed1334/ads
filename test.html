@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار مكوّن الإعلانات — Instinct Ads</title>
+<style>
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f6f9fc;color:#0b3b5b}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:22px;margin:0 0 6px}
+  .sub{color:#5b7288;font-size:14px;margin-bottom:20px}
+  article{background:#fff;border:1px solid #dbe6ee;border-radius:14px;padding:18px;line-height:1.9;font-size:15px}
+  article h2{font-size:17px;margin:0 0 8px}
+  .note{margin-top:22px;background:#fff8e6;border:1px solid #f0dca6;border-radius:12px;padding:12px;font-size:13px;line-height:1.8}
+</style>
+<script src="ads.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>صفحة اختبار مكوّن الإعلانات</h1>
+  <div class="sub">نفس السكربت اللي في كل المواقع، هنا بس عشان نشوف شكل المكان لما الإعلانات تتشغّل.</div>
+  <main>
+    <article>
+      <h2>محتوى تجريبي</h2>
+      <p>الصفحة دي بتشحن <code>ads.js</code> وبتقرأ نفس ملف الإعدادات اللي كل المواقع بتقرأه. لو الإعلانات مقفولة، الصفحة دي بالظبط زي أي صفحة عادية: مفيش مستطيل فاضي ومفيش أي تغيير في الشكل.</p>
+      <p>لو الإعلانات متشغّلة على وضع المعاينة، هتلاقي مربع متقطّع تحت المحتوى مكتوب فيه «مكان إعلان — معاينة». ولو متشغّلة على الوضع الحقيقي، السكربت بيحط إعلان AdSense في نفس المكان، ولو ما اتحمّلش بيرجع يخفيه.</p>
+      <p>الصفحة دي كمان بتختبر إن السكربت ما بيعملش أي حاجة في صفحة عليها <code>data-ads="off"</code>: افتح <a href="test-off.html">test-off.html</a>.</p>
+    </article>
+  </main>
+  <div class="note">ملحوظة: صفحة الاختبار دي مش جزء من أي موقع، ومفيش عليها إعلانات حقيقية — الغرض منها إننا نشوف المكان والسلوك قبل ما AdSense يوافق.</div>
+</div>
+</body>
+</html>
