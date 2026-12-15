@@ -87,9 +87,9 @@
   function pickVariant(unit) {
     var list = unit && unit.variants;
     if (!list || !list.length) return unit;
-    var w = (w.innerWidth || d.documentElement.clientWidth || 0);
+    var vw = (w.innerWidth || d.documentElement.clientWidth || 0);
     for (var i = 0; i < list.length; i++) {
-      if (w >= (list[i].minWidth || 0)) return list[i];
+      if (vw >= (list[i].minWidth || 0)) return list[i];
     }
     return null;
   }
