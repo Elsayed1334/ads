@@ -167,10 +167,11 @@
     if (custom) {
       custom.appendChild(wrap);
     } else {
-      var main = d.querySelector('main') || d.querySelector('#app') || d.body;
+      var host = d.querySelector('main') || d.querySelector('#app');
       var footer = d.querySelector('footer');
       if (footer && footer.parentNode) footer.parentNode.insertBefore(wrap, footer);
-      else main.parentNode.insertBefore(wrap, main.nextSibling);
+      else if (host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
+      else d.body.appendChild(wrap);
     }
     wrap.classList.add('on');
 
@@ -201,16 +202,31 @@
     }
   }
 
+  var done = false;
+
   function run(cfg) {
+    if (done) return;
     if (!cfg || !cfg.enabled) return;
     if (hostOff(cfg)) return;
     if (blocked(cfg)) return;
     var unit = pickVariant(unitFor(cfg));
     if (!unit) return;
-    if (d.readyState === 'loading') {
-      d.addEventListener('DOMContentLoaded', function () { mount(cfg, unit); });
+    done = true;
+
+    /* الإدخال مرّة واحدة بس، ومحاولة إضافية بعد اكتمال التحميل
+       (بعض الصفحات بترسم المحتوى بعد DOMContentLoaded وبتمسح الوحدة) */
+    function go() {
+      if (d.querySelector('.adsx')) return;
+      try { mount(cfg, unit); } catch (e) { w.__adsxErr = String(e); }
+    }
+
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go);
+    else go();
+
+    if (d.readyState !== 'complete') {
+      w.addEventListener('load', function () { setTimeout(go, 60); });
     } else {
-      mount(cfg, unit);
+      setTimeout(go, 400);
     }
   }
 
@@ -221,7 +237,7 @@
   x.timeout = 6000;
   x.onload = function () {
     if (x.status !== 200) return;
-    try { run(JSON.parse(x.responseText)); } catch (e) {}
+    try { run(JSON.parse(x.responseText)); } catch (e) { w.__adsxErr = String(e); }
   };
   x.onerror = x.ontimeout = function () {};
   x.send();
