@@ -82,6 +82,18 @@
     return best;
   }
 
+  /* اختيار الوحدة حسب عرض الشاشة: variants مرتبة من الأكبر للأصغر.
+     لو الشاشة أضيق من أصغر variant، مفيش إعلان خالص بدل ما يتقص. */
+  function pickVariant(unit) {
+    var list = unit && unit.variants;
+    if (!list || !list.length) return unit;
+    var w = (w.innerWidth || d.documentElement.clientWidth || 0);
+    for (var i = 0; i < list.length; i++) {
+      if (w >= (list[i].minWidth || 0)) return list[i];
+    }
+    return null;
+  }
+
   function hostOff(cfg) {
     var off = cfg.offHosts || [];
     for (var i = 0; i < off.length; i++) {
@@ -193,7 +205,7 @@
     if (!cfg || !cfg.enabled) return;
     if (hostOff(cfg)) return;
     if (blocked(cfg)) return;
-    var unit = unitFor(cfg);
+    var unit = pickVariant(unitFor(cfg));
     if (!unit) return;
     if (d.readyState === 'loading') {
       d.addEventListener('DOMContentLoaded', function () { mount(cfg, unit); });
