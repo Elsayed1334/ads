@@ -1,25 +1,27 @@
 /* =====================================================================
-   مكوّن الإعلانات الموحّد — مواقع elsayed1334
+   مكوّن الإعلانات الموحّد — مواقع elsayed1334  (v2: متعدد الشبكات)
    ---------------------------------------------------------------------
-   فكرة العمل: الصفحات بتحمّل الملف ده بس، ومفيش أي حاجة بتتغير فيها لو
-   الإعلانات مقفولة. السويتش كله في ملف واحد:
-       https://elsayed1334.github.io/ads/ads-config.json
-   لو enabled = false  →  الملف بيخرج فورًا، الصفحة زي ما هي بالحرف.
-   لو enabled = true   →  بيحط إعلان واحد في مكان مناسب، ولو الإعلان ما
-                          اتحمّلش بيرجع يخفيه تاني (مفيش مساحة فاضية).
-   مفيش إعلانات في صفحات الدفع/الحساب/الشات/الامتحانات — القايمة في
-   الإعدادات، وكمان أي صفحة تحط data-ads="off" على <html> أو <body>.
+   نفس فكرة النسخة الأولى: كل الصفحات بتحمّل الملف ده، والسويتش في ملف
+   إعدادات واحد. لو enabled=false الملف بيخرج فورًا والصفحة زي ما هي.
+
+   الجديد في v2:
+   • يدعم أكتر من شبكة (AdSense / Adsterra / Monetag / HilltopAds) بالكود
+     الحرفي اللي بتاخده من لوحة الشبكة — مفيش كود متخمّن هنا.
+   • تحميل مؤجل: الإعلان مبيتحمّلش غير لما يقرب من الشاشة.
+   • مساحة محجوزة قبل التحميل → الصفحة مش بتنتط (بدون CLS).
+   • وضع معاينة test بيرسم مكان الإعلان من غير أي تحميل من الشبكة.
+   • منع الإعلانات في صفحات حساسة + استثناءات لكل موقع.
    ===================================================================== */
 (function () {
   'use strict';
 
   var CONFIG_URL = 'https://elsayed1334.github.io/ads/ads-config.json';
-  var AD_LOADER = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+  var ADSENSE_LOADER = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
   var w = window, d = document;
 
-  if (w.__adsx) return;          /* مرة واحدة بس في الصفحة */
+  if (w.__adsx) return;
   w.__adsx = true;
-  if (w.top !== w.self) return;  /* مفيش إعلانات جوه iframe */
+  if (w.top !== w.self) return;
 
   function isOff() {
     var h = d.documentElement, b = d.body;
@@ -29,13 +31,16 @@
   if (isOff()) return;
 
   var CSS =
-    '.adsx{display:none;margin:18px auto;max-width:728px;padding:0 12px;box-sizing:border-box;overflow:hidden}' +
+    '.adsx{display:none;margin:20px auto;max-width:760px;padding:0 12px;box-sizing:border-box;overflow:hidden}' +
     '.adsx.on{display:block}' +
-    '.adsx ins{display:block}' +
-    '.adsx-box{min-height:100px;border:2px dashed #9bb0c4;border-radius:12px;display:flex;align-items:center;' +
-    'justify-content:center;font:600 13px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif;color:#5b7288;' +
-    'background:#f4f8fb;text-align:center;padding:12px;box-sizing:border-box}' +
-    '[data-theme="dark"] .adsx-box,body.dark .adsx-box,.dark .adsx-box{background:#12222e;border-color:#2f4a5e;color:#9fb4c6}';
+    '.adsx-label{font:600 11px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;color:#8d8071;text-align:center;' +
+    'letter-spacing:.4px;margin-bottom:6px}' +
+    '.adsx-slot{min-height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
+    '.adsx-slot ins{display:block;width:100%}' +
+    '.adsx-test .adsx-slot{border:2px dashed #8d8071;border-radius:12px;background:rgba(217,180,108,.08);color:#c6b7a3;' +
+    'font:600 13px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif;text-align:center;padding:12px}' +
+    '[data-theme="dark"] .adsx-test .adsx-slot,body.dark .adsx-test .adsx-slot,.dark .adsx-test .adsx-slot' +
+    '{background:#12222e;border-color:#2f4a5e;color:#9fb4c6}';
 
   function addCss() {
     if (d.getElementById('adsx-css')) return;
@@ -45,14 +50,9 @@
     (d.head || d.documentElement).appendChild(s);
   }
 
-  /* ---------- حماية الصفحات الحساسة ---------- */
-  /* بنقارن أجزاء المسار بالكامل (مش أي جزء من الكلمة) عشان صفحة زي
-     accounting مثلاً ما تتقفلش بسبب كلمة account */
   function segments() {
-    var out = [];
-    var path = location.pathname.toLowerCase().split('/');
-    var hash = location.hash.toLowerCase().replace(/^#/, '').split('/');
-    var all = path.concat(hash);
+    var out = [], all = location.pathname.toLowerCase().split('/')
+      .concat(location.hash.toLowerCase().replace(/^#/, '').split('/'));
     for (var i = 0; i < all.length; i++) {
       var seg = all[i].split('?')[0].replace(/\.html?$/, '');
       if (seg) out.push(seg);
@@ -71,139 +71,146 @@
     return false;
   }
 
-  function slotFor(cfg) {
-    var key = location.hostname + location.pathname;
-    var map = cfg.slotsByHost || {};
-    for (var k in map) {
-      if (map.hasOwnProperty(k) && k && key.indexOf(k) === 0) return map[k];
+  /* أطول مفتاح مطابق هو اللي بيفوز: host + بداية المسار */
+  function unitFor(cfg) {
+    var units = cfg.units || {}, key = location.hostname + location.pathname, best = null, bestLen = -1;
+    for (var k in units) {
+      if (units.hasOwnProperty(k) && k && key.indexOf(k) === 0 && k.length > bestLen) {
+        best = units[k]; bestLen = k.length;
+      }
     }
-    return cfg.slot || '';
+    return best;
   }
 
-  /* ---------- مكان الإعلان ---------- */
-  function autoBox() {
-    var el = d.createElement('div');
-    el.className = 'adsx';
-    el.setAttribute('data-ad', 'auto');
-    var main = d.querySelector('main');
-    var foot = d.querySelector('footer');
-    if (main && main.parentNode) main.parentNode.insertBefore(el, main.nextSibling);
-    else if (foot && foot.parentNode) foot.parentNode.insertBefore(el, foot);
-    else (d.body || d.documentElement).appendChild(el);
-    return el;
-  }
-
-  function hide(el) {
-    el.classList.remove('on');
-    var ins = el.querySelector('ins');
-    if (ins) ins.style.display = 'none';
-  }
-
-  function watchFill(ins, el) {
-    var done = false;
-    function check() {
-      if (done) return;
-      var st = ins.getAttribute('data-ad-status');
-      if (st === 'unfilled') { done = true; hide(el); return; }
-      if (st === 'filled') { done = true; return; }
+  function hostOff(cfg) {
+    var off = cfg.offHosts || [];
+    for (var i = 0; i < off.length; i++) {
+      if (location.hostname.indexOf(off[i]) === 0) return true;
     }
-    try {
-      var mo = new MutationObserver(check);
-      mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
-    } catch (e) { /* متصفح قديم: نكمل بالتايمر */ }
-    setTimeout(function () {
-      if (done) return;
-      if (!ins.getAttribute('data-ad-status') && ins.offsetHeight < 10) { done = true; hide(el); }
-    }, 4000);
+    return false;
   }
 
-  function testBox(cfg, el) {
-    var box = d.createElement('div');
-    box.className = 'adsx-box';
-    box.textContent = cfg.testLabel || 'مكان إعلان — معاينة';
-    el.appendChild(box);
-    el.classList.add('on');
+  /* حقن كود الشبكة: innerHTML مبيشغّلش <script>، فبنعيد بناء عناصر السكربت */
+  function inject(container, html) {
+    var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
+    var nodes = doc.body.firstChild ? doc.body.firstChild.childNodes : [];
+    var frag = d.createDocumentFragment();
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.nodeType === 1 && n.tagName === 'SCRIPT') {
+        var s = d.createElement('script');
+        for (var a = 0; a < n.attributes.length; a++) {
+          s.setAttribute(n.attributes[a].name, n.attributes[a].value);
+        }
+        s.text = n.text || '';
+        frag.appendChild(s);
+      } else if (n.nodeType === 1 || n.nodeType === 3) {
+        frag.appendChild(d.importNode(n, true));
+      }
+    }
+    container.appendChild(frag);
   }
 
-  function loadLoader(cfg, cb) {
-    if (w.adsbygoogle) return cb();
-    var s = d.createElement('script');
-    s.async = true;
-    s.src = AD_LOADER + '?client=' + encodeURIComponent(cfg.publisher);
-    s.crossOrigin = 'anonymous';
-    s.onload = cb;
-    s.onerror = function () { };
-    (d.head || d.documentElement).appendChild(s);
-  }
-
-  function liveAd(cfg, el, slot) {
-    el.classList.add('on');
+  function adsense(container, unit) {
     var ins = d.createElement('ins');
     ins.className = 'adsbygoogle';
     ins.style.display = 'block';
-    ins.setAttribute('data-ad-client', cfg.publisher);
-    ins.setAttribute('data-ad-slot', el.getAttribute('data-ad-slot') || slot);
-    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-ad-client', unit.client || '');
+    ins.setAttribute('data-ad-slot', unit.slot || '');
+    ins.setAttribute('data-ad-format', unit.format || 'auto');
     ins.setAttribute('data-full-width-responsive', 'true');
-    el.appendChild(ins);
-    try {
-      (w.adsbygoogle = w.adsbygoogle || []).push({});
-    } catch (e) { hide(el); return; }
-    watchFill(ins, el);
-  }
-
-  function hideAll() {
-    var all = d.querySelectorAll('.adsx');
-    for (var i = 0; i < all.length; i++) hide(all[i]);
-  }
-  w.AdsSlots = { off: hideAll, hide: hideAll };
-
-  function watchOffSwitch() {
-    function chk() { if (isOff()) hideAll(); }
-    try {
-      var mo = new MutationObserver(chk);
-      mo.observe(d.documentElement, { attributes: true, attributeFilter: ['data-ads'] });
-      if (d.body) mo.observe(d.body, { attributes: true, attributeFilter: ['data-ads'] });
-    } catch (e) { }
-  }
-
-  /* ---------- التشغيل ---------- */
-  function boot() {
-    var ctrl = ('AbortController' in w) ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
-    fetch(CONFIG_URL, { cache: 'no-store', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (cfg) { clearTimeout(timer); start(cfg); })
-      .catch(function () { clearTimeout(timer); start(null); });
-  }
-
-  function start(cfg) {
-    if (!cfg || cfg.enabled !== true) return;      /* مقفول: مفيش أي تغيير */
-    if (blocked(cfg)) return;
-
-    addCss();
-    watchOffSwitch();
-
-    var list = [].slice.call(d.querySelectorAll('[data-ad]'));
-    if (!list.length) {
-      if (cfg.auto === false) return;
-      list = [autoBox()];
+    container.appendChild(ins);
+    if (!w.adsbygoogle) {
+      var sc = d.createElement('script');
+      sc.async = true;
+      sc.src = ADSENSE_LOADER + '?client=' + encodeURIComponent(unit.client || '');
+      d.head.appendChild(sc);
     }
+    (w.adsbygoogle = w.adsbygoogle || []).push({});
+  }
+
+  function mount(cfg, unit) {
+    addCss();
+    var wrap = d.createElement('div');
+    wrap.className = 'adsx';
+    if (cfg.mode === 'test') wrap.className += ' adsx-test';
+
+    var label = d.createElement('div');
+    label.className = 'adsx-label';
+    label.textContent = 'إعلان';
+    wrap.appendChild(label);
+
+    var box = d.createElement('div');
+    box.className = 'adsx-slot';
+    if (unit.minHeight) box.style.minHeight = unit.minHeight + 'px';
+    wrap.appendChild(box);
 
     if (cfg.mode === 'test') {
-      for (var i = 0; i < list.length; i++) testBox(cfg, list[i]);
-      return;
+      box.textContent = (cfg.testLabel || 'مكان إعلان — معاينة') +
+        (unit.width && unit.height ? ' · ' + unit.width + '×' + unit.height : '');
     }
 
-    if (!/^ca-pub-\d{16}$/.test(String(cfg.publisher || ''))) return;
-    var slot = slotFor(cfg);
-    if (!slot) return;
+    /* مكان مخصّص لو الصفحة حطّاه، وإلا بعد المحتوى الأساسي */
+    var custom = d.querySelector('[data-ads-slot]');
+    if (custom) {
+      custom.appendChild(wrap);
+    } else {
+      var main = d.querySelector('main') || d.querySelector('#app') || d.body;
+      var footer = d.querySelector('footer');
+      if (footer && footer.parentNode) footer.parentNode.insertBefore(wrap, footer);
+      else main.parentNode.insertBefore(wrap, main.nextSibling);
+    }
+    wrap.classList.add('on');
 
-    loadLoader(cfg, function () {
-      for (var j = 0; j < list.length; j++) liveAd(cfg, list[j], slot);
-    });
+    if (cfg.mode === 'test') return;
+
+    var loaded = false;
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      try {
+        if (unit.network === 'adsense') adsense(box, unit);
+        else if (unit.snippet) inject(box, unit.snippet);
+        else box.style.minHeight = '0';
+      } catch (e) {
+        box.style.minHeight = '0';
+      }
+    }
+
+    if ('IntersectionObserver' in w) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { io.disconnect(); load(); }
+        }
+      }, { rootMargin: (cfg.lazyMargin || 300) + 'px' });
+      io.observe(wrap);
+    } else {
+      setTimeout(load, 1200);
+    }
   }
 
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  function run(cfg) {
+    if (!cfg || !cfg.enabled) return;
+    if (hostOff(cfg)) return;
+    if (blocked(cfg)) return;
+    var unit = unitFor(cfg);
+    if (!unit) return;
+    if (d.readyState === 'loading') {
+      d.addEventListener('DOMContentLoaded', function () { mount(cfg, unit); });
+    } else {
+      mount(cfg, unit);
+    }
+  }
+
+  if (w.__ADSX_CONFIG) { run(w.__ADSX_CONFIG); return; }   /* للتجربة المحلية */
+
+  var x = new XMLHttpRequest();
+  x.open('GET', CONFIG_URL + '?v=' + Date.now(), true);
+  x.timeout = 6000;
+  x.onload = function () {
+    if (x.status !== 200) return;
+    try { run(JSON.parse(x.responseText)); } catch (e) {}
+  };
+  x.onerror = x.ontimeout = function () {};
+  x.send();
 })();
