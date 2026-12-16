@@ -141,10 +141,18 @@
     (w.adsbygoogle = w.adsbygoogle || []).push({});
   }
 
-  function mount(cfg, unit) {
+
+  /* وحدة واحدة ممكن يكون فيها أكتر من slot (مكان). لو مفيش slots، نعتبره slot واحد. */
+  function slotsFor(unit) {
+    if (unit && unit.slots && unit.slots.length) return unit.slots;
+    return [{ position: 'after-main', minHeight: unit.minHeight, variants: unit.variants }];
+  }
+
+  function mount(cfg, unit, slot) {
     addCss();
     var wrap = d.createElement('div');
     wrap.className = 'adsx';
+    wrap.setAttribute('data-adsx-slot', slot.position || 'after-main');
     if (cfg.mode === 'test') wrap.className += ' adsx-test';
 
     var label = d.createElement('div');
@@ -154,7 +162,7 @@
 
     var box = d.createElement('div');
     box.className = 'adsx-slot';
-    if (unit.minHeight) box.style.minHeight = unit.minHeight + 'px';
+    if (slot.minHeight || unit.minHeight) box.style.minHeight = (slot.minHeight || unit.minHeight) + 'px';
     wrap.appendChild(box);
 
     if (cfg.mode === 'test') {
@@ -162,16 +170,21 @@
         (unit.width && unit.height ? ' · ' + unit.width + '×' + unit.height : '');
     }
 
-    /* مكان مخصّص لو الصفحة حطّاه، وإلا بعد المحتوى الأساسي */
-    var custom = d.querySelector('[data-ads-slot]');
+    /* المكان: مخصّص للصفحة، أو نهاية المحتوى، أو قبل الفوتر */
+    var pos = slot.position || 'after-main';
+    var custom = pos.indexOf('custom:') === 0 ? d.querySelector(pos.slice(7)) : null;
+    var host = d.querySelector('main') || d.querySelector('#app');
+    var footer = d.querySelector('footer');
     if (custom) {
       custom.appendChild(wrap);
+    } else if (pos === 'end-of-main' && host) {
+      host.appendChild(wrap);
+    } else if (footer && footer.parentNode && pos === 'before-footer') {
+      footer.parentNode.insertBefore(wrap, footer);
+    } else if (host && host.parentNode) {
+      host.parentNode.insertBefore(wrap, host.nextSibling);
     } else {
-      var host = d.querySelector('main') || d.querySelector('#app');
-      var footer = d.querySelector('footer');
-      if (footer && footer.parentNode) footer.parentNode.insertBefore(wrap, footer);
-      else if (host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
-      else d.body.appendChild(wrap);
+      d.body.appendChild(wrap);
     }
     wrap.classList.add('on');
 
@@ -209,15 +222,23 @@
     if (!cfg || !cfg.enabled) return;
     if (hostOff(cfg)) return;
     if (blocked(cfg)) return;
-    var unit = pickVariant(unitFor(cfg));
+    var unit = unitFor(cfg);
     if (!unit) return;
+    var slots = slotsFor(unit).map(function (slot) {
+      var v = pickVariant(slot);
+      return v ? { position: slot.position, minHeight: slot.minHeight, unit: v } : null;
+    }).filter(Boolean);
+    if (!slots.length) return;
     done = true;
 
     /* الإدخال مرّة واحدة بس، ومحاولة إضافية بعد اكتمال التحميل
        (بعض الصفحات بترسم المحتوى بعد DOMContentLoaded وبتمسح الوحدة) */
     function go() {
-      if (d.querySelector('.adsx')) return;
-      try { mount(cfg, unit); } catch (e) { w.__adsxErr = String(e); }
+      for (var i = 0; i < slots.length; i++) {
+        var sl = slots[i];
+        if (d.querySelector('[data-adsx-slot="' + (sl.position || 'after-main') + '"]')) continue;
+        try { mount(cfg, sl.unit, sl); } catch (e) { w.__adsxErr = String(e); }
+      }
     }
 
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go);
