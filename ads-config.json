@@ -309,40 +309,56 @@
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
         }
       ]
+    },
+    "riwaq.itqan-ifrs.com/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        }
+      ]
     }
   },
   "blockedPaths": [
-    "cart",
-    "checkout",
-    "payment",
-    "pay",
-    "wallet",
     "account",
     "accounts",
-    "profile",
-    "login",
-    "signin",
-    "signup",
-    "register",
-    "auth",
     "admin",
-    "dashboard",
-    "editor",
-    "new",
-    "edit",
-    "k7f3c9x",
-    "support",
+    "auth",
+    "book",
+    "books",
+    "cart",
     "chat",
+    "checkout",
     "community",
-    "messages",
-    "inbox",
-    "favorites",
-    "privacy",
-    "terms",
-    "quiz",
+    "dashboard",
+    "edit",
+    "editor",
     "exam",
     "exams",
+    "favorites",
+    "inbox",
+    "k7f3c9x",
+    "login",
+    "messages",
     "mock",
-    "test"
+    "new",
+    "pay",
+    "payment",
+    "privacy",
+    "profile",
+    "quiz",
+    "read",
+    "register",
+    "signin",
+    "signup",
+    "support",
+    "terms",
+    "test",
+    "wallet"
   ]
 }
