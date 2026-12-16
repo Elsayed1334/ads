@@ -1,6 +1,6 @@
 {
   "_comment": "السويتش الوحيد لكل إعلانات مواقع elsayed1334. enabled=false = مفيش إعلانات. variants مرتبة من الأكبر للأصغر، والسكربت يختار حسب عرض الشاشة.",
-  "enabled": true,
+  "enabled": false,
   "mode": "live",
   "lazyMargin": 300,
   "testLabel": "مكان إعلان — معاينة (مفيش إعلان حقيقي)",
