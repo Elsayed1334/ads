@@ -16,30 +16,9 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ],
       "slots": [
-        {
-          "position": "end-of-main",
-          "variants": [
-            {
-              "minWidth": 300,
-              "type": "banner-300x250",
-              "width": 300,
-              "height": 250,
-              "minHeight": 280,
-              "snippet": "<script>atOptions={'key':'d4fb3307e075c6cd4ff0dcf85f0887b9','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/d4fb3307e075c6cd4ff0dcf85f0887b9\"></script>"
-            }
-          ]
-        },
         {
           "position": "after-main",
           "variants": [
@@ -50,14 +29,6 @@
               "height": 90,
               "minHeight": 120,
               "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-            },
-            {
-              "minWidth": 320,
-              "type": "banner-320x50",
-              "width": 320,
-              "height": 50,
-              "minHeight": 80,
-              "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
             }
           ]
         }
@@ -73,14 +44,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -94,14 +57,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -115,14 +70,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -136,14 +83,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -157,14 +96,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -178,14 +109,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -199,14 +122,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -220,14 +135,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -241,14 +148,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -262,14 +161,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -283,14 +174,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -304,14 +187,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -325,14 +200,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -346,14 +213,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -367,14 +226,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -388,14 +239,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -409,14 +252,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     },
@@ -430,14 +265,6 @@
           "height": 90,
           "minHeight": 120,
           "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-        },
-        {
-          "minWidth": 320,
-          "type": "banner-320x50",
-          "width": 320,
-          "height": 50,
-          "minHeight": 80,
-          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
     }
