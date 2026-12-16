@@ -148,6 +148,24 @@
     return [{ position: 'after-main', minHeight: unit.minHeight, variants: unit.variants }];
   }
 
+
+  /* كل بانر جوه iframe مستقل: عشان متغيرات الشبكة (atOptions) متتصادمش
+     لما يكون فيه أكتر من وحدة على نفس الصفحة */
+  function frame(box, unit) {
+    var ifr = d.createElement('iframe');
+    if (unit.width) ifr.width = unit.width;
+    if (unit.height) ifr.height = unit.height;
+    ifr.setAttribute('scrolling', 'no');
+    ifr.setAttribute('frameborder', '0');
+    ifr.setAttribute('title', 'ad');
+    ifr.style.border = '0';
+    ifr.style.display = 'block';
+    ifr.srcdoc = '<!doctype html><html><head><meta charset="utf-8">' +
+      '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>' +
+      '</head><body>' + unit.snippet + '</body></html>';
+    box.appendChild(ifr);
+  }
+
   function mount(cfg, unit, slot) {
     addCss();
     var wrap = d.createElement('div');
@@ -196,7 +214,7 @@
       loaded = true;
       try {
         if (unit.network === 'adsense') adsense(box, unit);
-        else if (unit.snippet) inject(box, unit.snippet);
+        else if (unit.snippet) frame(box, unit);
         else box.style.minHeight = '0';
       } catch (e) {
         box.style.minHeight = '0';
