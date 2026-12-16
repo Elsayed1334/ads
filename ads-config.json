@@ -2,32 +2,11 @@
   "_comment": "السويتش الوحيد لكل إعلانات مواقع elsayed1334. enabled=false = مفيش إعلانات. variants مرتبة من الأكبر للأصغر، والسكربت يختار حسب عرض الشاشة.",
   "enabled": false,
   "mode": "live",
-  "hostAliases": {
-    "podcast.itqan-ifrs.com": "elsayed1334.github.io/accounting-podcast/",
-    "adawat.itqan-ifrs.com": "elsayed1334.github.io/adawat/",
-    "dafatir.itqan-ifrs.com": "elsayed1334.github.io/dafatir/",
-    "eqtbas.itqan-ifrs.com": "elsayed1334.github.io/eqtbas/",
-    "hesba.itqan-ifrs.com": "elsayed1334.github.io/hesba/",
-    "hikayat.itqan-ifrs.com": "elsayed1334.github.io/hikayat-net/",
-    "htstgrb.itqan-ifrs.com": "elsayed1334.github.io/htstgrb/",
-    "quiz.itqan-ifrs.com": "elsayed1334.github.io/itqan-quiz/",
-    "jawab.itqan-ifrs.com": "elsayed1334.github.io/jawab-game/",
-    "jibi.itqan-ifrs.com": "elsayed1334.github.io/jibi/",
-    "hawadit.itqan-ifrs.com": "elsayed1334.github.io/mamlakat-alhawadit/",
-    "meamar.itqan-ifrs.com": "elsayed1334.github.io/meamar/",
-    "mizan.itqan-ifrs.com": "elsayed1334.github.io/mizan/",
-    "rafiq.itqan-ifrs.com": "elsayed1334.github.io/rafiq/",
-    "sijli.itqan-ifrs.com": "elsayed1334.github.io/sijli/",
-    "tarikh.itqan-ifrs.com": "elsayed1334.github.io/tarikh-yarwi/",
-    "wasla.itqan-ifrs.com": "elsayed1334.github.io/wasla/",
-    "mihna.itqan-ifrs.com": "elsayed1334.github.io/wazaef/",
-    "zomala.itqan-ifrs.com": "elsayed1334.github.io/zomala/"
-  },
   "lazyMargin": 300,
   "testLabel": "مكان إعلان — معاينة (مفيش إعلان حقيقي)",
   "offHosts": [],
   "units": {
-    "elsayed1334.github.io/tarikh-yarwi/": {
+    "tarikh.itqan-ifrs.com/": {
       "network": "adsterra",
       "slots": [
         {
@@ -58,7 +37,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/eqtbas/": {
+    "eqtbas.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -71,7 +50,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/hikayat-net/": {
+    "hikayat.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -84,7 +63,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/wazaef/": {
+    "mihna.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -97,7 +76,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/hesba/": {
+    "hesba.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -110,7 +89,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/dafatir/": {
+    "dafatir.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -123,7 +102,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/adawat/": {
+    "adawat.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -136,7 +115,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/sijli/": {
+    "sijli.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -149,7 +128,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/mizan/": {
+    "mizan.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -162,7 +141,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/rafiq/": {
+    "rafiq.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -175,7 +154,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/zomala/": {
+    "zomala.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -188,7 +167,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/itqan-quiz/": {
+    "quiz.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -201,7 +180,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/jibi/": {
+    "jibi.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -214,7 +193,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/meamar/": {
+    "meamar.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -227,7 +206,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/accounting-podcast/": {
+    "podcast.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -240,7 +219,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/mamlakat-alhawadit/": {
+    "hawadit.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -253,7 +232,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/htstgrb/": {
+    "htstgrb.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -266,7 +245,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/jawab-game/": {
+    "jawab.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
@@ -279,7 +258,7 @@
         }
       ]
     },
-    "elsayed1334.github.io/wasla/": {
+    "wasla.itqan-ifrs.com/": {
       "network": "adsterra",
       "variants": [
         {
