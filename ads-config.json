@@ -26,6 +26,384 @@
           "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
         }
       ]
+    },
+    "elsayed1334.github.io/eqtbas/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/hikayat-net/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/wazaef/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/hesba/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/dafatir/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/adawat/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/sijli/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/mizan/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/rafiq/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/zomala/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/itqan-quiz/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/jibi/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/meamar/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/accounting-podcast/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/mamlakat-alhawadit/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/htstgrb/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/jawab-game/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
+    },
+    "elsayed1334.github.io/wasla/": {
+      "network": "adsterra",
+      "variants": [
+        {
+          "minWidth": 700,
+          "type": "banner-728x90",
+          "width": 728,
+          "height": 90,
+          "minHeight": 120,
+          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+        },
+        {
+          "minWidth": 320,
+          "type": "banner-320x50",
+          "width": 320,
+          "height": 50,
+          "minHeight": 80,
+          "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
+        }
+      ]
     }
   },
   "blockedPaths": [
