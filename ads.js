@@ -74,8 +74,6 @@
   /* أطول مفتاح مطابق هو اللي بيفوز: host + بداية المسار */
   function unitFor(cfg) {
     var units = cfg.units || {}, key = location.hostname + location.pathname, best = null, bestLen = -1;
-    var alias = (cfg.hostAliases || {})[location.hostname];
-    if (alias) key = alias + location.pathname.replace(/^\/+/, '');
     for (var k in units) {
       if (units.hasOwnProperty(k) && k && key.indexOf(k) === 0 && k.length > bestLen) {
         best = units[k]; bestLen = k.length;
@@ -174,11 +172,6 @@
     wrap.className = 'adsx';
     wrap.setAttribute('data-adsx-slot', slot.position || 'after-main');
     if (cfg.mode === 'test') wrap.className += ' adsx-test';
-
-    var label = d.createElement('div');
-    label.className = 'adsx-label';
-    label.textContent = 'إعلان';
-    wrap.appendChild(label);
 
     var box = d.createElement('div');
     box.className = 'adsx-slot';
