@@ -156,41 +156,44 @@
       ]
     },
     "nour.itqan-ifrs.com/": {
-      "network": "adsterra",
+      "network": "hilltop",
       "variants": [
         {
           "minWidth": 700,
-          "type": "banner-728x90",
-          "width": 728,
-          "height": 90,
-          "minHeight": 120,
-          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+          "type": "hilltop-300x250",
+          "network": "hilltop",
+          "width": 300,
+          "height": 250,
+          "minHeight": 280,
+          "snippet": "<script>\n(function(djm){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = djm || {};\ns.src = \"\\/\\/puzzled-society.com\\/bzX.VvsTd\\/GZlo0eY\\/WxcU\\/YeZmm9\\/uXZjULlakDPWTYcs3jN\\/DPAdx_NVTpMqtdNgztcs0\\/MUDtEB1\\/NawQ\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>"
         }
       ]
     },
     "athkar.itqan-ifrs.com/": {
-      "network": "adsterra",
+      "network": "hilltop",
       "variants": [
         {
           "minWidth": 700,
-          "type": "banner-728x90",
-          "width": 728,
-          "height": 90,
-          "minHeight": 120,
-          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+          "type": "hilltop-300x250",
+          "network": "hilltop",
+          "width": 300,
+          "height": 250,
+          "minHeight": 280,
+          "snippet": "<script>\n(function(yreirr){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = yreirr || {};\ns.src = \"\\/\\/puzzled-society.com\\/bFXAV.sZdtGXlt0\\/YpW\\/ca\\/neWmA9xuZZrUil_k\\/PfTWcw3MN-DjAtxCMhz\\/cMtUNezNc\\/0nMrDkEy0BMRQx\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>"
         }
       ]
     },
     "hawadit.itqan-ifrs.com/": {
-      "network": "adsterra",
+      "network": "hilltop",
       "variants": [
         {
           "minWidth": 700,
-          "type": "banner-728x90",
-          "width": 728,
-          "height": 90,
-          "minHeight": 120,
-          "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
+          "type": "hilltop-300x250",
+          "network": "hilltop",
+          "width": 300,
+          "height": 250,
+          "minHeight": 280,
+          "snippet": "<script>\n(function(kqnq){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = kqnq || {};\ns.src = \"\\/\\/puzzled-society.com\\/bsX.VjsJduGklj0UYlWIcp\\/SezmL9uuPZXUklZkgPUT-cz3RNoDmAFx_MDjoEgtGNVzwcz0HM\\/DzENykN\\/Qf\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>"
         }
       ]
     },
