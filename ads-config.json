@@ -14,11 +14,12 @@
           "variants": [
             {
               "minWidth": 700,
-              "type": "banner-300x250",
+              "type": "hilltop-300x250",
+              "network": "hilltop",
               "width": 300,
               "height": 250,
               "minHeight": 280,
-              "snippet": "<script>atOptions={'key':'d4fb3307e075c6cd4ff0dcf85f0887b9','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/d4fb3307e075c6cd4ff0dcf85f0887b9\"></script>"
+              "snippet": "<script>\n(function(uopn){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = uopn || {};\ns.src = \"//puzzled-society.com/bSX.VMsTdOGElk0pYqW/cg/oeamI9fumZJUNlXk_P/TfcK3cNpDgA_xjM/D/UStoNfzZca0aMhDXECw/O/Qo\";\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\n</script>"
             }
           ]
         },
