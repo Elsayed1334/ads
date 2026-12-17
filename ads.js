@@ -33,6 +33,7 @@
   var CSS =
     '.adsx{display:none;margin:20px auto;max-width:760px;padding:0 12px;box-sizing:border-box;overflow:hidden}' +
     '.adsx.on{display:block}' +
+    '.adsx-top{margin:14px auto 22px}' +
     '.adsx-label{font:600 11px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;color:#8d8071;text-align:center;' +
     'letter-spacing:.4px;margin-bottom:6px}' +
     '.adsx-slot{min-height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
@@ -209,6 +210,10 @@
       host.appendChild(wrap);
     } else if (footer && footer.parentNode && pos === 'before-footer') {
       footer.parentNode.insertBefore(wrap, footer);
+    } else if (pos === 'before-main' && host && host.parentNode) {
+      /* فوق المحتوى: تحت الهيدر على طول، وبعيد عن الإعلان اللي بعد المحتوى */
+      wrap.classList.add('adsx-top');
+      host.parentNode.insertBefore(wrap, host);
     } else if (host && host.parentNode) {
       host.parentNode.insertBefore(wrap, host.nextSibling);
     } else {
