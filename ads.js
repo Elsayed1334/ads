@@ -228,7 +228,7 @@
 
     /* المقاس بيتحدد من عرض الحاوية بعد الإدخال في الصفحة،
        وبيتعاد قياسه مرة واحدة عند تغيير حجم النافذة (مفيش لوب) */
-    var loaded = false, current = null;
+    var loaded = false, current = null, narrowed = false;
 
     function choose() {
       if (unit.network === 'adsense') return unit;
@@ -249,6 +249,10 @@
     function applyVariant() {
       var v = choose();
       if (!v) return;
+      /* ممنوع نرجع لمقاس أعرض بعد ما نزلنا لمقاس أصغر (بيمنع التذبذب
+         لما يكون عرض الحاوية نفسه متأثر بالإعلان) */
+      if (narrowed && current && v.width > current.width) return;
+      if (current && v.width < current.width) narrowed = true;
       var changed = !current || current.width !== v.width || current.snippet !== v.snippet;
       current = v;
       box.style.minHeight = (slot.minHeight || v.minHeight || unit.minHeight || 0) + 'px';
@@ -263,6 +267,7 @@
       if (avail && current.width > avail) {
         var v = pickByWidth(slot.variants, avail);
         if (v && v.width !== current.width) {
+          narrowed = true;
           current = v;
           box.style.minHeight = (slot.minHeight || v.minHeight || 0) + 'px';
           box.innerHTML = '';
