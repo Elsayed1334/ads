@@ -179,6 +179,11 @@
     ifr.setAttribute('title', 'ad');
     ifr.style.border = '0';
     ifr.style.display = 'block';
+    /* تثبيت مقاس الفريم بالكامل: بعض المواقع عندها CSS عام بيمدّ أي iframe
+       لارتفاع 150px، فالبانر بيطلع 50px والباقي فراغ أبيض */
+    if (unit.width) ifr.style.width = unit.width + 'px';
+    if (unit.height) { ifr.style.height = unit.height + 'px'; ifr.style.minHeight = '0'; }
+    ifr.style.maxWidth = '100%';
     ifr.srcdoc = '<!doctype html><html><head><meta charset="utf-8">' +
       '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>' +
       '</head><body>' + unit.snippet + '</body></html>';
@@ -281,6 +286,9 @@
       loaded = true;
       applyVariant();
       render(current);
+      /* بعد الرسم: المساحة المحجوزة = ارتفاع البانر الفعلي بالظبط،
+         مش الرقم الكبير اللي في الكونفيج (كان بيسيب فراغ) */
+      if (current && current.height) box.style.minHeight = current.height + 'px';
       setTimeout(fitCheck, 500);
       setTimeout(fitCheck, 1800);
       watchFill();
