@@ -345,6 +345,7 @@
     if (hostOff(cfg)) return;
     var unit = unitFor(cfg);
     if (!unit) return;
+    if (unit.enabled === false) return;   /* وحدة موقوفة من الكونفيج */
     if (blocked(cfg, unit)) return;
     var slots = slotsFor(unit).map(function (slot) {
       return { position: slot.position, minHeight: slot.minHeight, variants: slot.variants || unit.variants };

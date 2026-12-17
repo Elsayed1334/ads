@@ -1071,6 +1071,7 @@
       ]
     },
     "riwaq.itqan-ifrs.com/": {
+      "enabled": false,
       "network": "adsterra",
       "allowBlockedPaths": [
         "book",
