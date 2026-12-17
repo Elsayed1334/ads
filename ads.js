@@ -60,15 +60,30 @@
     return out;
   }
 
-  function blocked(cfg) {
-    var list = cfg.blockedPaths || [];
-    if (!list.length) return false;
+  /* المسارات الممنوعة بترجّع المقاطع المطابقة (فاضية = مش ممنوع).
+     الوحدة ممكن تستثني مسار معيّن بـ allowBlockedPaths (زي صفحات كتب رواق)،
+     وده استثناء للموقع صاحب الوحدة بس — blockedPaths المشترك بيفضل زي ما هو. */
+  function blockedHits(cfg) {
+    var hits = [], list = cfg.blockedPaths || [];
+    if (!list.length) return hits;
     var segs = segments();
     for (var i = 0; i < list.length; i++) {
       var p = String(list[i] || '').toLowerCase();
-      if (p && segs.indexOf(p) !== -1) return true;
+      if (p && segs.indexOf(p) !== -1) hits.push(p);
     }
-    return false;
+    return hits;
+  }
+
+  function blocked(cfg, unit) {
+    var hits = blockedHits(cfg);
+    if (!hits.length) return false;
+    var allow = (unit && unit.allowBlockedPaths) || [];
+    for (var j = 0; j < allow.length; j++) {
+      var a = String(allow[j] || '').toLowerCase();
+      var k = a ? hits.indexOf(a) : -1;
+      if (k !== -1) hits.splice(k, 1);
+    }
+    return hits.length > 0;
   }
 
   /* أطول مفتاح مطابق هو اللي بيفوز: host + بداية المسار */
@@ -234,9 +249,9 @@
     if (done) return;
     if (!cfg || !cfg.enabled) return;
     if (hostOff(cfg)) return;
-    if (blocked(cfg)) return;
     var unit = unitFor(cfg);
     if (!unit) return;
+    if (blocked(cfg, unit)) return;
     var slots = slotsFor(unit).map(function (slot) {
       var v = pickVariant(slot);
       return v ? { position: slot.position, minHeight: slot.minHeight, unit: v } : null;
