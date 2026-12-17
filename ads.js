@@ -256,7 +256,7 @@
       var changed = !current || current.width !== v.width || current.snippet !== v.snippet;
       current = v;
       box.style.minHeight = (slot.minHeight || v.minHeight || unit.minHeight || 0) + 'px';
-      if (loaded && changed) { box.innerHTML = ''; render(v); fitCheck(); }
+      if (loaded && changed) { box.innerHTML = ''; render(v); fitCheck(); watchFill(); }
     }
 
     /* تأمين أخير: لو البانر المرسوم أعرض من الحاوية (حصل إن الحاوية ضاقت
@@ -283,6 +283,47 @@
       render(current);
       setTimeout(fitCheck, 500);
       setTimeout(fitCheck, 1800);
+      watchFill();
+    }
+
+    /* لو السلوتر مافيهوش عنصر إعلان بعد التحميل نشيله من الصفحة خالص
+       (مفيش مساحة محجوزة فاضية). أي فحص شاف إعلان = إلغاء الشيل نهائيًا. */
+    var filled = false, watchTimers = [];
+
+    function hasAd() {
+      var f = box.querySelector('iframe');
+      if (!f) return false;
+      var cd = null;
+      try { cd = f.contentDocument; } catch (e) { return true; }
+      if (!cd) return true;
+      var n = cd.querySelectorAll('iframe,img');
+      for (var i = 0; i < n.length; i++) {
+        if (n[i].clientWidth > 0 && n[i].clientHeight > 0) return true;
+      }
+      return false;
+    }
+
+    function dropSlot() {
+      if (filled) return;
+      if (hasAd()) { filled = true; return; }
+      var i = (w.__adsxApply || []).indexOf(applyVariant);
+      if (i !== -1) w.__adsxApply.splice(i, 1);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+
+    function watchFill() {
+      for (var i = 0; i < watchTimers.length; i++) clearTimeout(watchTimers[i]);
+      watchTimers = []; filled = false;
+      var steps = [1200, 2400, 4000];
+      for (var j = 0; j < steps.length; j++) {
+        (function (ms) {
+          watchTimers.push(setTimeout(function () {
+            if (filled) return;
+            if (hasAd()) { filled = true; return; }
+            if (ms === 4000) dropSlot();
+          }, ms));
+        })(steps[j]);
+      }
     }
 
     applyVariant();
