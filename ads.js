@@ -396,6 +396,9 @@
     var unit = unitFor(cfg);
     if (!unit) return;
     if (unit.enabled === false) return;   /* وحدة موقوفة من الكونفيج */
+    /* hideBelow: منع الوحدة على الشاشات الأضيق من الرقم (مثال: هيلتوب مالهاش
+       مقاس بيترندر كامل على الموبايل، فنخفيها ونفضل صفحة نضيفة) */
+    if (unit.hideBelow && (w.innerWidth || d.documentElement.clientWidth || 0) < unit.hideBelow) return;
     if (blocked(cfg, unit)) return;
     var slots = slotsFor(unit).map(function (slot) {
       return { position: slot.position, minHeight: slot.minHeight, variants: slot.variants || unit.variants };

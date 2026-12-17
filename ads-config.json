@@ -55,7 +55,8 @@
             }
           ]
         }
-      ]
+      ],
+      "hideBelow": 768
     },
     "eqtbas.itqan-ifrs.com/": {
       "network": "adsterra",
@@ -709,7 +710,8 @@
             }
           ]
         }
-      ]
+      ],
+      "hideBelow": 768
     },
     "athkar.itqan-ifrs.com/": {
       "network": "hilltop",
