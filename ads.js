@@ -279,6 +279,20 @@
       });
     }
 
+    /* إعادة قياس واحدة بعد اكتمال التحميل: بعض الصفحات بتضيّق الحاوية
+       بعد ما الصور والخطوط تخلص، فالمقاس لازم يتظبط تاني */
+    if (d.readyState === 'complete') {
+      setTimeout(applyVariant, 800);
+    } else {
+      w.addEventListener('load', function () { setTimeout(applyVariant, 800); });
+    }
+
+    /* ومتابعة تغيّر عرض الحاوية نفسه (مش النافذة) — applyVariant مابتعملش
+       حاجة لو المقاس ما اتغيّرش، فمفيش لوب */
+    if ('ResizeObserver' in w) {
+      try { new ResizeObserver(function () { applyVariant(); }).observe(wrap); } catch (e) {}
+    }
+
     if ('IntersectionObserver' in w) {
       var io = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
