@@ -31,9 +31,9 @@
   if (isOff()) return;
 
   var CSS =
-    '.adsx{display:none;margin:20px auto;max-width:760px;padding:0 12px;box-sizing:border-box;overflow:hidden}' +
+    '.adsx{display:none;margin:12px auto;max-width:760px;padding:0 12px;box-sizing:border-box;overflow:hidden}' +
     '.adsx.on{display:block}' +
-    '.adsx-top{margin:14px auto 22px}' +
+    '.adsx-top{margin:8px auto 12px}' +
     '.adsx-label{font:600 11px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;color:#8d8071;text-align:center;' +
     'letter-spacing:.4px;margin-bottom:6px}' +
     '.adsx-slot{min-height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
