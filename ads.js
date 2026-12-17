@@ -260,7 +260,8 @@
       if (current && v.width < current.width) narrowed = true;
       var changed = !current || current.width !== v.width || current.snippet !== v.snippet;
       current = v;
-      box.style.minHeight = (slot.minHeight || v.minHeight || unit.minHeight || 0) + 'px';
+      /* قبل التحميل: نحجز مساحة (منع التنطط). بعد التحميل: المساحة = ارتفاع البانر بس */
+      box.style.minHeight = (loaded ? (v.height || 0) : (slot.minHeight || v.minHeight || unit.minHeight || 0)) + 'px';
       if (loaded && changed) { box.innerHTML = ''; render(v); fitCheck(); watchFill(); }
     }
 
