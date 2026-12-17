@@ -194,9 +194,6 @@
     addCss();
     var wrap = d.createElement('div');
     wrap.className = 'adsx';
-    /* هوامش inline: مواقع كتير عندها قاعدة .v-a .adsx { margin: 26px auto }
-       بتتغلّب على كلاسنا، فالفراغ بيبقى أكبر من المسموح */
-    wrap.style.margin = '12px auto';
     wrap.setAttribute('data-adsx-slot', slot.position || 'after-main');
     if (cfg.mode === 'test') wrap.className += ' adsx-test';
 
@@ -224,7 +221,6 @@
     } else if (pos === 'before-main' && host && host.parentNode) {
       /* فوق المحتوى: تحت الهيدر على طول، وبعيد عن الإعلان اللي بعد المحتوى */
       wrap.classList.add('adsx-top');
-      wrap.style.margin = '8px auto 12px';
       host.parentNode.insertBefore(wrap, host);
     } else if (host && host.parentNode) {
       host.parentNode.insertBefore(wrap, host.nextSibling);
