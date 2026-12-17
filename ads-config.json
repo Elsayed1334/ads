@@ -802,7 +802,7 @@
       "network": "adsterra",
       "slots": [
         {
-          "position": "custom:.wrap",
+          "position": "before-footer",
           "variants": [
             {
               "minWidth": 700,
