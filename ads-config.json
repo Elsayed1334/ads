@@ -542,6 +542,10 @@
     },
     "riwaq.itqan-ifrs.com/": {
       "network": "adsterra",
+      "allowBlockedPaths": [
+        "book",
+        "read"
+      ],
       "variants": [
         {
           "minWidth": 700,
