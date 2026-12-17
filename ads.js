@@ -252,7 +252,23 @@
       var changed = !current || current.width !== v.width || current.snippet !== v.snippet;
       current = v;
       box.style.minHeight = (slot.minHeight || v.minHeight || unit.minHeight || 0) + 'px';
-      if (loaded && changed) { box.innerHTML = ''; render(v); }
+      if (loaded && changed) { box.innerHTML = ''; render(v); fitCheck(); }
+    }
+
+    /* تأمين أخير: لو البانر المرسوم أعرض من الحاوية (حصل إن الحاوية ضاقت
+       بعد الرسم)، نستبدله بأصغر مقاس بيدخل — مرة واحدة لكل مقاس */
+    function fitCheck() {
+      if (!loaded || !current || !current.width) return;
+      var avail = Math.floor(box.clientWidth || 0);
+      if (avail && current.width > avail) {
+        var v = pickByWidth(slot.variants, avail);
+        if (v && v.width !== current.width) {
+          current = v;
+          box.style.minHeight = (slot.minHeight || v.minHeight || 0) + 'px';
+          box.innerHTML = '';
+          render(v);
+        }
+      }
     }
 
     function load() {
@@ -260,6 +276,8 @@
       loaded = true;
       applyVariant();
       render(current);
+      setTimeout(fitCheck, 500);
+      setTimeout(fitCheck, 1800);
     }
 
     applyVariant();
@@ -290,8 +308,17 @@
     /* ومتابعة تغيّر عرض الحاوية نفسه (مش النافذة) — applyVariant مابتعملش
        حاجة لو المقاس ما اتغيّرش، فمفيش لوب */
     if ('ResizeObserver' in w) {
-      try { new ResizeObserver(function () { applyVariant(); }).observe(wrap); } catch (e) {}
+      try {
+        var ro = new ResizeObserver(function () { applyVariant(); fitCheck(); });
+        ro.observe(wrap);
+        ro.observe(box);
+      } catch (e) {}
     }
+
+    /* فحوصات قصيرة بعد التحميل (٣ مرات بس، مش لوب) لتغطية أي ضيّق متأخر */
+    setTimeout(applyVariant, 600);
+    setTimeout(function () { applyVariant(); fitCheck(); }, 1600);
+    setTimeout(function () { applyVariant(); fitCheck(); }, 3200);
 
     if ('IntersectionObserver' in w) {
       var io = new IntersectionObserver(function (entries) {
