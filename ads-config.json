@@ -802,29 +802,7 @@
       "network": "adsterra",
       "slots": [
         {
-          "position": "before-main",
-          "variants": [
-            {
-              "minWidth": 700,
-              "type": "banner-728x90",
-              "width": 728,
-              "height": 90,
-              "minHeight": 120,
-              "snippet": "<script>atOptions={'key':'14aab4c519a00e6722047ba628ab1943','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/14aab4c519a00e6722047ba628ab1943\"></script>"
-            },
-            {
-              "minWidth": 0,
-              "type": "banner-320x50",
-              "network": "adsterra",
-              "width": 320,
-              "height": 50,
-              "minHeight": 70,
-              "snippet": "<script>atOptions={'key':'5f16028d1f08a9ec255979cbdf34c2d6','format':'iframe','height':50,'width':320,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/5f16028d1f08a9ec255979cbdf34c2d6\"></script>"
-            }
-          ]
-        },
-        {
-          "position": "end-of-main",
+          "position": "custom:.wrap",
           "variants": [
             {
               "minWidth": 700,
