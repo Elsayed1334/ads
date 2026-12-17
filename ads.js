@@ -98,16 +98,19 @@
     return best;
   }
 
-  /* اختيار الوحدة حسب عرض الشاشة: variants مرتبة من الأكبر للأصغر.
-     لو الشاشة أضيق من أصغر variant، مفيش إعلان خالص بدل ما يتقص. */
-  function pickVariant(unit) {
-    var list = unit && unit.variants;
-    if (!list || !list.length) return unit;
-    var vw = (w.innerWidth || d.documentElement.clientWidth || 0);
+  /* اختيار المقاس حسب عرض الحاوية (مش عرض الشاشة): أكبر مقاس بيدخل فيها،
+     ولو مفيش مقاس بيدخل نستخدم الأصغر بدل ما البانر يتقص. */
+  function pickByWidth(variants, avail) {
+    var list = variants || [];
+    if (!list.length) return null;
+    var best = null, bestW = -1, smallest = null, smallW = Infinity, noW = null;
     for (var i = 0; i < list.length; i++) {
-      if (vw >= (list[i].minWidth || 0)) return list[i];
+      var v = list[i], vw = v.width || 0;
+      if (!vw) { if (!noW) noW = v; continue; }
+      if (vw <= avail && vw > bestW) { best = v; bestW = vw; }
+      if (vw < smallW) { smallW = vw; smallest = v; }
     }
-    return null;
+    return best || noW || smallest;
   }
 
   function hostOff(cfg) {
@@ -223,17 +226,57 @@
 
     if (cfg.mode === 'test') return;
 
-    var loaded = false;
-    function load() {
-      if (loaded) return;
-      loaded = true;
+    /* المقاس بيتحدد من عرض الحاوية بعد الإدخال في الصفحة،
+       وبيتعاد قياسه مرة واحدة عند تغيير حجم النافذة (مفيش لوب) */
+    var loaded = false, current = null;
+
+    function choose() {
+      if (unit.network === 'adsense') return unit;
+      var avail = Math.floor(box.clientWidth || wrap.clientWidth || 0);
+      return pickByWidth(slot.variants, avail) || unit;
+    }
+
+    function render(v) {
       try {
-        if (unit.network === 'adsense') adsense(box, unit);
-        else if (unit.snippet) frame(box, unit);
-        else box.style.minHeight = '0';
+        if (unit.network === 'adsense') { adsense(box, v); return; }
+        if (v && v.snippet) { frame(box, v); return; }
+        box.style.minHeight = '0';
       } catch (e) {
         box.style.minHeight = '0';
       }
+    }
+
+    function applyVariant() {
+      var v = choose();
+      if (!v) return;
+      var changed = !current || current.width !== v.width || current.snippet !== v.snippet;
+      current = v;
+      box.style.minHeight = (slot.minHeight || v.minHeight || unit.minHeight || 0) + 'px';
+      if (loaded && changed) { box.innerHTML = ''; render(v); }
+    }
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      applyVariant();
+      render(current);
+    }
+
+    applyVariant();
+
+    w.__adsxApply = w.__adsxApply || [];
+    w.__adsxApply.push(applyVariant);
+    if (!w.__adsxResizeBound) {
+      w.__adsxResizeBound = true;
+      var rt = null;
+      w.addEventListener('resize', function () {
+        clearTimeout(rt);
+        rt = setTimeout(function () {
+          for (var i = 0; i < w.__adsxApply.length; i++) {
+            try { w.__adsxApply[i](); } catch (e) {}
+          }
+        }, 250);
+      });
     }
 
     if ('IntersectionObserver' in w) {
@@ -258,9 +301,8 @@
     if (!unit) return;
     if (blocked(cfg, unit)) return;
     var slots = slotsFor(unit).map(function (slot) {
-      var v = pickVariant(slot);
-      return v ? { position: slot.position, minHeight: slot.minHeight, unit: v } : null;
-    }).filter(Boolean);
+      return { position: slot.position, minHeight: slot.minHeight, variants: slot.variants || unit.variants };
+    });
     if (!slots.length) return;
     done = true;
 
@@ -270,7 +312,7 @@
       for (var i = 0; i < slots.length; i++) {
         var sl = slots[i];
         if (d.querySelector('[data-adsx-slot="' + (sl.position || 'after-main') + '"]')) continue;
-        try { mount(cfg, sl.unit, sl); } catch (e) { w.__adsxErr = String(e); }
+        try { mount(cfg, unit, sl); } catch (e) { w.__adsxErr = String(e); }
       }
     }
 
